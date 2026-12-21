@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#f1f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1512" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Nabungggg">
+<title>Nabungggg</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M18 8V4H5a2 2 0 0 0 0 4h15v12H5a2 2 0 0 1-2-2V6M16 14h.01"/></symbol>
+  <symbol id="i-goal" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM4 3l16 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7h-3V8c0-3 1-5 3-5z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 16v-4l3-6h12l3 6v4zM3 12h18M6 16v3M18 16v3"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8 8a4 4 0 0 1 8 0"/></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+  <symbol id="i-health" viewBox="0 0 24 24"><path d="M12 20l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 9v6l5-3z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 10h18M7 15h4"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 12h16v9H4zM3 8h18v4H3zM12 8v13M12 8C6 8 7 3 9 3s3 5 3 5 1-5 3-5 3 5-3 5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01"/></symbol>
+</svg>
+
+<nav aria-label="Menu utama">
+  <strong class="brand"><img src="icon-192.png" alt="" width="32" height="32">Nabungggg</strong>
+  <a href="#beranda"><svg><use href="#i-home"/></svg>Beranda</a>
+  <a href="#transaksi"><svg><use href="#i-list"/></svg>Transaksi</a>
+  <a href="#anggaran"><svg><use href="#i-gauge"/></svg>Anggaran</a>
+  <a href="#tabungan"><svg><use href="#i-goal"/></svg>Tabungan</a>
+  <a href="#rekening"><svg><use href="#i-wallet"/></svg>Rekening</a>
+  <button id="add" class="primary" aria-label="Tambah transaksi"><svg><use href="#i-plus"/></svg><span>Tambah</span></button>
+</nav>
+
+<main>
+  <header>
+    <h1 id="title"></h1>
+    <div id="month-picker">
+      <button id="prev" class="icon" aria-label="Bulan sebelumnya"><svg><use href="#i-left"/></svg></button>
+      <span id="month" aria-live="polite"></span>
+      <button id="next" class="icon" aria-label="Bulan berikutnya"><svg><use href="#i-right"/></svg></button>
+    </div>
+  </header>
+
+  <div id="page-beranda" class="page">
+    <section class="hero">
+      <div class="row"><span>Total saldo</span>
+        <button id="privacy" class="icon" aria-label="Sembunyikan saldo"><svg><use href="#i-eye"/></svg></button></div>
+      <strong id="balance"></strong>
+      <dl>
+        <div><dt>Pemasukan</dt><dd id="income"></dd></div>
+        <div><dt>Pengeluaran</dt><dd id="expense"></dd></div>
+        <div><dt>Selisih</dt><dd id="net"></dd></div>
+      </dl>
+    </section>
+    <section class="wide">
+      <div class="row">
+        <h2>Tren 6 bulan</h2>
+        <div class="legend"><span>Pemasukan</span><span class="out">Pengeluaran</span></div>
+      </div>
+      <div class="plot"><div id="grid" aria-hidden="true"></div><div id="chart"></div></div>
+      <details><summary>Lihat sebagai tabel</summary><table id="chart-table"></table></details>
+    </section>
+    <section><h2>Pengeluaran terbesar</h2><ul id="categories"></ul></section>
+    <section><div class="row"><h2>Transaksi terbaru</h2><a href="#transaksi">Semua</a></div><ul id="recent"></ul></section>
+  </div>
+
+  <div id="page-transaksi" class="page">
+    <div class="filters">
+      <input id="search" type="search" placeholder="Cari di semua bulan" aria-label="Cari transaksi di semua bulan">
+      <select id="filter" aria-label="Jenis transaksi">
+        <option value="">Semua jenis</option><option value="out">Pengeluaran</option><option value="in">Pemasukan</option><option value="transfer">Transfer</option>
+      </select>
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <div id="page-anggaran" class="page">
+    <p class="muted">Ketuk kategori untuk mengatur batas pengeluaran per bulan. Batas yang sama berlaku setiap bulan.</p>
+    <section><ul id="budgets"></ul></section>
+  </div>
+
+  <div id="page-tabungan" class="page">
+    <section class="hero">
+      <span>Terkumpul di semua target</span>
+      <strong id="saved"></strong>
+      <dl><div><dt>Saldo belum dialokasikan</dt><dd id="unallocated"></dd></div></dl>
+    </section>
+    <p class="muted">Target menandai bagian saldo yang Anda sisihkan. Mengisinya tidak mengubah saldo rekening.</p>
+    <section>
+      <ul id="goals"></ul>
+      <button id="add-goal">Tambah target</button>
+    </section>
+  </div>
+
+  <div id="page-rekening" class="page">
+    <section>
+      <ul id="accounts"></ul>
+      <button id="add-account">Tambah rekening</button>
+    </section>
+    <section>
+      <h2>Cadangan data</h2>
+      <p class="muted">Data hanya tersimpan di perangkat ini. Unduh cadangan secara berkala, atau pakai file itu untuk pindah ke perangkat lain.</p>
+      <div class="buttons">
+        <button id="export">Unduh cadangan</button>
+        <button id="import">Pulihkan cadangan</button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="transaction-dialog" aria-labelledby="transaction-title">
+  <form>
+    <h2 id="transaction-title"></h2>
+    <fieldset class="segments">
+      <legend class="sr">Jenis</legend>
+      <label><input type="radio" name="type" value="out"><span>Keluar</span></label>
+      <label><input type="radio" name="type" value="in"><span>Masuk</span></label>
+      <label><input type="radio" name="type" value="transfer"><span>Transfer</span></label>
+    </fieldset>
+    <label>Jumlah (Rp)<input name="amount" class="money big" inputmode="numeric" autocomplete="off" placeholder="0" required></label>
+    <label id="category-field">Kategori<select name="category"></select></label>
+    <label><span id="account-label"></span><select name="account"></select></label>
+    <label id="to-field">Ke rekening<select name="to"></select></label>
+    <label>Tanggal<input name="date" type="date" required></label>
+    <label>Catatan (opsional)<input name="note" maxlength="100" autocomplete="off"></label>
+    <div class="buttons"><button type="button" class="delete">Hapus</button><button type="button" class="cancel">Batal</button><button class="primary">Simpan</button></div>
+  </form>
+</dialog>
+
+<dialog id="account-dialog" aria-labelledby="account-title">
+  <form>
+    <h2 id="account-title"></h2>
+    <label>Nama<input name="name" maxlength="40" autocomplete="off" placeholder="Contoh: Bank, dompet digital" required></label>
+    <label>Saldo awal (Rp)<input name="opening" class="money" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+    <div class="buttons"><button type="button" class="delete">Hapus</button><button type="button" class="cancel">Batal</button><button class="primary">Simpan</button></div>
+  </form>
+</dialog>
+
+<dialog id="budget-dialog" aria-labelledby="budget-title">
+  <form>
+    <h2 id="budget-title"></h2>
+    <label>Batas per bulan (Rp)<input name="limit" class="money big" inputmode="numeric" autocomplete="off" placeholder="Kosongkan untuk tanpa batas"></label>
+    <div class="buttons"><button type="button" class="cancel">Batal</button><button class="primary">Simpan</button></div>
+  </form>
+</dialog>
+
+<dialog id="goal-dialog" aria-labelledby="goal-title">
+  <form>
+    <h2 id="goal-title"></h2>
+    <label>Nama target<input name="name" maxlength="40" autocomplete="off" placeholder="Contoh: Dana darurat" required></label>
+    <label>Target (Rp)<input name="target" class="money" inputmode="numeric" autocomplete="off" placeholder="10.000.000" required></label>
+    <label>Terkumpul (Rp)<input name="saved" class="money big" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+    <div class="buttons quick">
+      <button type="button" data-add="100000">+100 rb</button>
+      <button type="button" data-add="500000">+500 rb</button>
+      <button type="button" data-add="1000000">+1 jt</button>
+    </div>
+    <div class="buttons"><button type="button" class="delete">Hapus</button><button type="button" class="cancel">Batal</button><button class="primary">Simpan</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+</body>
+</html>
