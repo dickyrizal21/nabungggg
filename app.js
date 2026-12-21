@@ -162,7 +162,7 @@ const views = {
         <button data-do="add" data-id="bill"><span>${icon('bill')}</span>Tagihan</button>
         <button data-do="invest"><span>${icon('trend')}</span>Investasi</button>
       </div>
-      <div class="banner">${tile('shield', '#fff', '#047857')}<div><strong>Kesehatan Keuangan: ${score === null ? '–' : score + '%'}</strong><p>${healthText(score)[1]}</p></div><a class="link" href="#anggaran">Cek</a></div>
+      <div class="banner">${tile('shield', '#fff', '#0b6b94')}<div><strong>Kesehatan Keuangan: ${score === null ? '–' : score + '%'}</strong><p>${healthText(score)[1]}</p></div><a class="link" href="#anggaran">Cek</a></div>
       <section class="section"><div class="between"><h2>Transaksi Terbaru</h2><a class="link" href="#transaksi">Lihat Semua ${icon('next')}</a></div>
         ${recent.length ? html`<ul class="list">${recent.map(transactionRow)}</ul>` : html`<p class="empty">Belum ada transaksi. Tekan Keluar atau Masuk untuk mulai mencatat.</p>`}</section>`;
   },
@@ -232,7 +232,7 @@ const views = {
           ${max ? html`<span class="measure">${meter(amount / max, status)}${Math.round(amount / max * 100)}%</span><span class="muted ${status}">${text}</span>` : html`<span class="muted">Belum ada batas</span>`}
         </span></button></li>`;
       })}</ul></section>
-      <div class="banner">${tile('bulb', '#fff', '#047857')}<div><strong>Tips Keuangan</strong><p>${tip}</p></div></div>`;
+      <div class="banner">${tile('bulb', '#fff', '#0b6b94')}<div><strong>Tips Keuangan</strong><p>${tip}</p></div></div>`;
   },
 
   tabungan() {
@@ -248,7 +248,7 @@ const views = {
     const all = balances(state);
     return html`${bar('Rekening', html`<button class="round solid" data-do="account" aria-label="Tambah rekening">${icon('plus')}</button>`, 'profil')}
       <div class="card"><p class="muted">Total Saldo</p><span class="figure">${money(totalBalance())}</span></div>
-      <ul class="list">${state.accounts.map(a => html`<li><button class="item" data-do="account" data-id="${a.id}">${tile('wallet', '#d1fae5', '#047857')}
+      <ul class="list">${state.accounts.map(a => html`<li><button class="item" data-do="account" data-id="${a.id}">${tile('wallet', '#d6eef8', '#0b6b94')}
         <span class="body"><strong class="name">${a.name}</strong><span class="muted sub">Saldo awal ${money(a.opening)}</span></span><span class="amount">${money(all.get(a.id))}</span></button></li>`)}</ul>`;
   },
 
@@ -257,8 +257,8 @@ const views = {
     return html`${bar('Profil', html`<button class="round" data-do="profile" aria-label="Ubah profil">${icon('pencil')}</button>`, null)}
       <div class="between" style="justify-content:flex-start;gap:16px">${avatar('large')}<div><strong style="font-size:18px">${state.profile.name || 'Teman Nabung'}</strong><p class="muted">Data tersimpan di perangkat ini</p></div></div>
       <div class="card between"><div><p class="muted">Kesehatan Keuangan</p><strong style="font-size:20px">${title}</strong><p class="muted">${text}</p></div>
-        <div class="gauge"><svg viewBox="0 0 64 64" aria-hidden="true" style="stroke-width:5"><circle cx="32" cy="32" r="26" stroke="rgb(255 255 255 / .2)"/>
-          ${score > 0 && html`<circle cx="32" cy="32" r="26" stroke="#6ee7b7" stroke-dasharray="${length * score / 100} ${length}"/>`}</svg>${score === null ? '–' : score + '%'}</div></div>
+        <div class="gauge"><svg viewBox="0 0 64 64" aria-hidden="true" style="stroke-width:5"><circle cx="32" cy="32" r="26" stroke="rgb(255 255 255 / .75)"/>
+          ${score > 0 && html`<circle cx="32" cy="32" r="26" stroke="#85440f" stroke-dasharray="${length * score / 100} ${length}"/>`}</svg>${score === null ? '–' : score + '%'}</div></div>
       <div class="menu">
         <button data-do="profile">${icon('user')}<span>Informasi Pribadi</span>${icon('right')}</button>
         <a href="#rekening">${icon('wallet')}<span>Rekening Saya</span>${icon('right')}</a>
@@ -266,7 +266,7 @@ const views = {
         <button data-do="export">${icon('download')}<span>Unduh Cadangan</span>${icon('right')}</button>
         <button data-do="import">${icon('upload')}<span>Pulihkan Cadangan</span>${icon('right')}</button>
       </div>
-      <div class="banner">${tile('info', '#fff', '#047857')}<div><strong>Cara skor dihitung</strong><p>Skor penuh kalau Anda menyisakan minimal 20% pemasukan bulan ini. Kalau ada anggaran, 40% skor berasal dari kategori yang tidak lewat batas.</p></div></div>
+      <div class="banner">${tile('info', '#fff', '#0b6b94')}<div><strong>Cara skor dihitung</strong><p>Skor penuh kalau Anda menyisakan minimal 20% pemasukan bulan ini. Kalau ada anggaran, 40% skor berasal dari kategori yang tidak lewat batas.</p></div></div>
       <a class="wide soft" href="#sambutan" style="text-decoration:none">${icon('logout')}Lihat Layar Sambutan</a>`;
   },
 };
@@ -314,7 +314,7 @@ function investmentsView(value) {
     <section class="section"><h2>Portofolio Anda</h2>
       ${state.investments.length ? html`<ul class="list">${state.investments.map(i => {
         const change = (i.value - i.cost) / i.cost * 100;
-        return html`<li><button class="item" data-do="investment" data-id="${i.id}">${tile('trend', '#d1fae5', '#047857')}<span class="body"><strong class="name">${i.name}</strong><span class="muted sub">Modal ${money(i.cost)}</span></span>
+        return html`<li><button class="item" data-do="investment" data-id="${i.id}">${tile('trend', '#d6eef8', '#0b6b94')}<span class="body"><strong class="name">${i.name}</strong><span class="muted sub">Modal ${money(i.cost)}</span></span>
           <span class="end"><strong class="num">${money(i.value)}</strong><br><span class="muted ${change < 0 ? 'down' : 'up'}">${change > 0 ? '+' : ''}${percent(change)}</span></span></button></li>`;
       })}</ul>` : html`<p class="empty">Belum ada investasi yang dicatat.</p>`}</section>
     <button class="wide solid" data-do="investment">${icon('plus')}Catat Investasi</button>
@@ -328,10 +328,10 @@ function lineChart(points) {
   const path = at.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
   const day = p => formatDate(p.date, { day: 'numeric', month: 'short', year: '2-digit' });
   return html`<svg class="line" viewBox="0 0 320 140" role="img" aria-label="Nilai investasi dari ${day(points[0])} sampai ${day(points.at(-1))}">
-    <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981" stop-opacity=".28"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient></defs>
-    <path d="${path}L312 122L8 122Z" fill="url(#fade)" stroke="none"/><path d="${path}" stroke="#059669"/>
-    ${at.map(([x, y], i) => html`<circle cx="${x}" cy="${y}" r="4" fill="#065f46" stroke="#fff"/><circle cx="${x}" cy="${y}" r="13" fill="transparent" stroke="none"><title>${day(points[i])}: ${money(values[i])}</title></circle>`)}
-    <g fill="#5b6b80" stroke="none" font-size="12"><text x="0" y="138">${day(points[0])}</text><text x="320" y="138" text-anchor="end">${day(points.at(-1))}</text></g></svg>`;
+    <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f94c2" stop-opacity=".28"/><stop offset="1" stop-color="#2f94c2" stop-opacity="0"/></linearGradient></defs>
+    <path d="${path}L312 122L8 122Z" fill="url(#fade)" stroke="none"/><path d="${path}" stroke="#2389b8"/>
+    ${at.map(([x, y], i) => html`<circle cx="${x}" cy="${y}" r="4" fill="#85440f" stroke="#fff"/><circle cx="${x}" cy="${y}" r="13" fill="transparent" stroke="none"><title>${day(points[i])}: ${money(values[i])}</title></circle>`)}
+    <g fill="#655a50" stroke="none" font-size="12"><text x="0" y="138">${day(points[0])}</text><text x="320" y="138" text-anchor="end">${day(points.at(-1))}</text></g></svg>`;
 }
 
 /* ---------- Menggambar layar ---------- */
