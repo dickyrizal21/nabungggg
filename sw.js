@@ -1,7 +1,7 @@
 // Jaringan dulu supaya pembaruan langsung terpakai; cache dipakai saat offline.
 // shortcut: file disegarkan satu per satu, pakai cache per versi kalau koneksi putus di tengah pembaruan jadi masalah.
 const CACHE = 'keuangan-saya';
-const FILES = ['./', 'style.css', 'app.js', 'data.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const FILES = ['./', 'style.css', 'app.js', 'data.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'sambutan.jpg', 'gunung.jpg'];
 
 // Satu kunci per file, supaya "/", "/index.html" dan "/?x" tidak menyimpan versi yang berbeda.
 function cacheKey(address) {
